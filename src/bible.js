@@ -1,7 +1,7 @@
 let loading;
 export function loadBible() {
   if (!loading)
-    loading = fetch("/text.gz")
+    loading = fetch(import.meta.env.BASE_URL + "text.gz")
       .then(async (response) => {
         if (!response.ok) throw Error();
         const bytes = new Uint8Array(await response.arrayBuffer());

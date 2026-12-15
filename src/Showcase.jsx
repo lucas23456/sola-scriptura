@@ -1,12 +1,18 @@
 import React, { useState } from "react";
-import { Image as ImageIcon, Maximize2, ArrowUpRight } from "lucide-react";
+import { Maximize2, ArrowUpRight } from "lucide-react";
 import { tour } from "./content";
 import "./showcase.css";
 
 export function AppShot({ image, title }) {
   return (
     <span className="app-shot">
-      <img src={image} alt={title + " в Sola Scriptura"} loading="lazy" />
+      <img
+        src={image}
+        alt={title + " в Sola Scriptura"}
+        width="2310"
+        height="1400"
+        loading="lazy"
+      />
     </span>
   );
 }
@@ -62,28 +68,19 @@ export default function Showcase({ open }) {
           id={"panel-" + id}
           aria-labelledby={"tab-" + id}
           hidden={i !== active}
-          tabIndex={image ? undefined : 0}
         >
           {i === active && (
             <>
               <p>{copy}</p>
-              {image ? (
-                <button
-                  type="button"
-                  className="screen"
-                  aria-label={"Увеличить снимок экрана — " + title}
-                  onClick={() => open({ type: "image", image, title })}
-                >
-                  <AppShot image={image} title={title} />
-                  <Maximize2 />
-                </button>
-              ) : (
-                <div className="missing-shot">
-                  <ImageIcon />
-                  <h3>{title}</h3>
-                  <span>Снимок экрана пока не добавлен</span>
-                </div>
-              )}
+              <button
+                type="button"
+                className="screen"
+                aria-label={"Увеличить снимок экрана — " + title}
+                onClick={() => open({ type: "image", image, title })}
+              >
+                <AppShot image={image} title={title} />
+                <Maximize2 />
+              </button>
             </>
           )}
         </div>
@@ -99,33 +96,22 @@ const features = [
     "Сравнивайте стихи в двух колонках.",
     "parallel",
   ],
-  ["word", "Что значит это слово?", "Откройте словарь по номеру Стронга.", "strong"],
+  ["word", "Что значит это слово?", "Нажмите на слово или введите номер Стронга.", "strong"],
   [
     "notes",
     "Толкования рядом с текстом",
-    "Читайте пояснения к выбранному стиху.",
+    "Выберите стих, и пояснение появится рядом.",
     "commentary",
   ],
-  ["morph", "Иврит и греческий", "Изучайте морфологию слов оригинала.", "morphology"],
-  ["offline", "Без интернета", "Читайте Библию без подключения к сети.", "download"],
-  [
-    "concordance",
-    "Поиск по Библии и симфония",
-    "Найдите все стихи с одним словом.",
-    "search",
-  ],
+  ["morph", "Иврит и греческий", "Разбирайте слова оригинала. Знать языки не нужно.", "morphology"],
+  ["offline", "Без интернета", "Ни Wi-Fi, ни мобильной сети. Всё уже на устройстве.", "download"],
 ];
 
 export function Features({ open }) {
   function explore(target) {
     if (target === "download") return open({ type: "download" });
-    if (target === "search") return open({ type: "reader", text: "" });
     const item = tour.find(({ id }) => id === target);
-    if (item.image) return open({ type: "image", ...item });
-    const tab = document.getElementById("tab-" + target);
-    tab.click();
-    tab.focus({ preventScroll: true });
-    document.getElementById("app").scrollIntoView();
+    return open({ type: "image", ...item });
   }
 
   return (
@@ -150,8 +136,24 @@ export function Features({ open }) {
                 <em>слово</em>
               </>
             )}
-            {kind === "notes" && <img src="/media/son.jpg" loading="lazy" alt="" />}
-            {kind === "offline" && <img src="/media/storm.jpg" loading="lazy" alt="" />}
+            {kind === "notes" && (
+              <img
+                src={import.meta.env.BASE_URL + "media/son.jpg"}
+                width="2310"
+                height="1400"
+                loading="lazy"
+                alt=""
+              />
+            )}
+            {kind === "offline" && (
+              <img
+                src={import.meta.env.BASE_URL + "media/storm.jpg"}
+                width="2310"
+                height="1400"
+                loading="lazy"
+                alt=""
+              />
+            )}
             {kind === "morph" && (
               <>
                 <span lang="he" dir="rtl">
@@ -159,18 +161,6 @@ export function Features({ open }) {
                 </span>
                 <span lang="grc">ἐποίησεν</span>
                 <em>сотворил</em>
-              </>
-            )}
-            {kind === "concordance" && (
-              <>
-                <small>Ин 1:1</small>
-                <span>
-                  В начале было <u>Слово</u>
-                </span>
-                <small>Ин 1:14</small>
-                <span>
-                  И <u>Слово</u> стало плотию
-                </span>
               </>
             )}
           </div>

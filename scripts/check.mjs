@@ -5,7 +5,7 @@ import { preview } from "vite";
 const server = await preview({ preview: { host: "127.0.0.1", port: 4191 } });
 const browser = await chromium.launch({ channel: "chrome" });
 const errors = [];
-const headings = ["Обзор", "Возможности", "Поиск по Библии", "Обновления", "Скачать"];
+const headings = ["Обзор", "Возможности", "Обновления", "Скачать"];
 
 async function check(width, height) {
   const page = await browser.newPage({
@@ -64,14 +64,9 @@ async function check(width, height) {
     await close();
   }
   if (width <= 720) await locate(".menu-toggle").click();
-  await locate(".sections button").click();
-  await locate("input[type=search]").fill("Ин 3:16");
-  await locate(".submit").click();
-  await locate(".passage mark").waitFor();
-  await close();
-  await locate(".hero-actions a").click();
+  await locate('.sections a[href="#study"]').click();
   await page.waitForURL("**/#study");
-  assert.equal(await locate(".features article").count(), 6);
+  assert.equal(await locate(".features article").count(), 5);
   assert.ok(
     await locate(".copy p").evaluateAll((items) =>
       items.every(
@@ -81,20 +76,23 @@ async function check(width, height) {
     "Card text wraps",
   );
   await locate(".morph button").click();
+  await locate("dialog.image img").waitFor();
+  await close();
+  await locate("#tab-morphology").click();
   const selected = locate("[role=tab][aria-selected=true]");
   assert.equal(await selected.innerText(), "Морфология");
   await page.keyboard.press("End");
   assert.equal(await selected.innerText(), "Заметки");
   await page.keyboard.press("ArrowRight");
-  assert.equal(await selected.innerText(), "Чтение");
+  assert.equal(await selected.getAttribute("id"), "tab-parallel");
   await page.keyboard.press("ArrowLeft");
   assert.equal(await selected.innerText(), "Заметки");
   await page.keyboard.press("Home");
   const tabs = page.getByRole("tab");
-  assert.equal(await tabs.count(), 14);
+  assert.equal(await tabs.count(), 13);
   const shots = new Set();
   const captions = new Set();
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 13; i++) {
     if (i) await page.keyboard.press("ArrowRight");
     const panel = page.getByRole("tabpanel");
     assert.equal(
@@ -110,20 +108,20 @@ async function check(width, height) {
       ),
     );
     captions.add(await panel.locator("p").innerText());
-    if (await panel.locator("img").count()) {
-      shots.add(
-        await panel.locator("img").evaluate(async (img) => {
-          await img.decode();
-          return img.src;
-        }),
-      );
-    } else await panel.locator(".missing-shot").waitFor();
+
+    shots.add(
+      await panel.locator("img").evaluate(async (img) => {
+        await img.decode();
+        return img.src;
+      }),
+    );
+
     assert.ok(
       await page.evaluate(() => document.documentElement.scrollWidth === innerWidth),
     );
   }
-  assert.equal(shots.size, 7);
-  assert.equal(captions.size, 14);
+  assert.equal(shots.size, 13);
+  assert.equal(captions.size, 13);
   await page.keyboard.press("Home");
   await locate(".screen").click();
   const previewButton = locate(".image-scroll button");
@@ -136,9 +134,6 @@ async function check(width, height) {
   assert.notEqual(await previewButton.getAttribute("aria-label"), before);
   await close();
   assert.equal(await locate(".trust, .mobile-preview").count(), 0);
-  await locate(".credits button").click();
-  assert.equal(await locate("dialog.art a").count(), 6);
-  await close();
   assert.ok(
     await page.evaluate(() => document.documentElement.scrollWidth === innerWidth),
   );

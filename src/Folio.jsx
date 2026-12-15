@@ -111,14 +111,14 @@ export default function Folio({ children }) {
         </h2>
         <div className="figures" aria-hidden="true">
           <img
-            src="/media/law.png"
+            src={import.meta.env.BASE_URL + "media/law.png"}
             width="712"
             height="1090"
             alt=""
             decoding="async"
           />
           <img
-            src="/media/evangelist.png"
+            src={import.meta.env.BASE_URL + "media/evangelist.png"}
             width="800"
             height="606"
             alt=""

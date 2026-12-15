@@ -32,15 +32,13 @@
   text-wrap: balance;
   animation: hint 0.3s;
 }
-.screen, .missing-shot {
+.screen {
   position: relative;
   display: block;
   width: 100%;
   padding: min(3vw, 46px);
   border-radius: clamp(16px, 2.6vw, 40px);
-  background: var(--paper);
-}
-.screen {
+  background: linear-gradient(145deg, #f4f2ee, #e5e2dc);
   cursor: zoom-in;
 }
 .screen > svg {
@@ -54,40 +52,17 @@
   border-radius: 50%;
   box-shadow: 0 2px 14px #0001;
 }
-/* The seven supplied 1600 × 1073 previews share a 1228 × 697 window at (186,188). */
 .app-shot {
   display: block;
-  position: relative;
   overflow: hidden;
-  aspect-ratio: 1228 / 697;
-  border-radius: clamp(4px, 1vw, 18px);
-  box-shadow: 0 10px 24px #0002;
+  border-radius: clamp(5px, 1vw, 16px);
+  box-shadow: 0 1px 3px #241c141f, 0 12px 30px -10px #241c1438;
 }
 .app-shot img {
-  position: absolute;
-  width: calc(100% * 1600 / 1228);
-  top: calc(-100% * 188 / 697);
-  left: calc(-100% * 186 / 1228);
+  display: block;
+  width: 100%;
+  height: auto;
   animation: appear 0.25s;
-}
-.missing-shot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  aspect-ratio: 1.68;
-  color: var(--muted);
-}
-.missing-shot svg {
-  width: 2em;
-  height: 2em;
-  stroke-width: 1.2;
-}
-.missing-shot h3 {
-  color: var(--ink);
-  font: 400 clamp(26px, 3.8vw, 66px)/1 var(--serif);
-  letter-spacing: -0.05em;
 }
 @media (max-width: 900px) {
   .tabs {

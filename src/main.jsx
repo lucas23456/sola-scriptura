@@ -9,9 +9,8 @@ import {
   Smartphone,
   Laptop,
 } from "lucide-react";
-import { paintings, downloads, version, releases, sizeLabel } from "./content";
+import { downloads, version, releases, sizeLabel } from "./content";
 import Showcase, { AppShot, Features } from "./Showcase";
-import Reader from "./Reader";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
 import "./style.css";
@@ -20,20 +19,17 @@ import "./folio.css";
 import "./navigation.css";
 import "./features.css";
 
-function Links({ open }) {
+function Links() {
   return (
     <>
       <a href="#app">Обзор</a>
       <a href="#study">Возможности</a>
-      <button type="button" onClick={() => open({ type: "reader", text: "" })}>
-        Поиск по Библии
-      </button>
       <a href={releases}>Обновления</a>
     </>
   );
 }
 
-function Navigation({ open, download }) {
+function Navigation({ download }) {
   const [expanded, toggle] = useState(false);
   const bar = useRef(null);
   const trigger = useRef(null);
@@ -70,7 +66,7 @@ function Navigation({ open, download }) {
       }}
     >
       <a className="home" href="#top" aria-label="Sola Scriptura — в начало">
-        <img src="/media/heart.png" alt="" />
+        <img src={import.meta.env.BASE_URL + "media/heart.png"} alt="" />
       </a>
       <button
         type="button"
@@ -83,7 +79,7 @@ function Navigation({ open, download }) {
         Меню <ChevronDown />
       </button>
       <div id="sections" className={expanded ? "sections expanded" : "sections"}>
-        <Links open={open} />
+        <Links />
       </div>
       <button type="button" className="primary" onClick={download}>
         Скачать <ArrowDownToLine />
@@ -99,14 +95,13 @@ function Hero({ download }) {
         <h1 lang="la">
           <span>Sola</span> <em>Scriptura</em>
         </h1>
-        <p>Приложение для чтения и&nbsp;изучения Библии</p>
+        <p>Читайте Библию и разбирайтесь в&nbsp;ней. Переводы, оригинал и толкования в&nbsp;одном приложении.</p>
         <div className="hero-actions">
           <button type="button" className="primary" onClick={download}>
-            Скачать <ArrowDownToLine />
+            Скачать бесплатно <ArrowDownToLine />
           </button>
-          <a href="#study">Смотреть возможности</a>
         </div>
-        <small>Windows · macOS · Android · бесплатно</small>
+        <small>Windows · macOS · Android · Работает без интернета</small>
       </div>
     </header>
   );
@@ -176,7 +171,6 @@ function Modal({ info, close }) {
         >
           <X />
         </button>
-        {info.type === "reader" && <Reader initial={info.text} />}
         {info.type === "download" && <Downloads />}
         {info.type === "image" && (
           <div className="image-scroll">
@@ -200,24 +194,6 @@ function Modal({ info, close }) {
             </button>
           </div>
         )}
-        {info.type === "art" && (
-          <>
-            <h2 id="modal-title">Картины</h2>
-            {paintings.map((story) => (
-              <a
-                key={story.photo}
-                className="platform"
-                href={"https://commons.wikimedia.org/wiki/File:" + story.file}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img alt="" src={"/media/" + story.photo + ".jpg"} />
-                <span>{story.art}</span>
-                <ArrowUpRight />
-              </a>
-            ))}
-          </>
-        )}
       </div>
     </dialog>
   );
@@ -239,7 +215,7 @@ function App() {
   }, []);
   return (
     <>
-      <Navigation open={open} download={download} />
+      <Navigation download={download} />
       <main>
         <Folio>
           <Hero download={download} />
@@ -247,7 +223,7 @@ function App() {
         <Showcase open={open} />
         <Features open={open} />
         <section id="download" className="reveal">
-          <img src="/media/heart.png" alt="" loading="lazy" />
+          <img src={import.meta.env.BASE_URL + "media/heart.png"} alt="" loading="lazy" />
           <h2>
             Писание
             <br />
@@ -261,7 +237,7 @@ function App() {
       </main>
       <footer>
         <nav aria-label="Меню в подвале">
-          <Links open={open} />
+          <Links />
           <button type="button" onClick={download}>
             Скачать
           </button>
@@ -271,11 +247,17 @@ function App() {
         </a>
         <div className="credits">
           <span>© Sola Scriptura</span>
-          <button type="button" onClick={() => open({ type: "art" })}>
-            Картины
-          </button>
           <a href="https://github.com/lucas23456/Bible-Releases">
             GitHub <ArrowUpRight />
+          </a>
+        </div>
+        <div className="church-credit">
+          <div className="church-credit-name">
+            <img src={import.meta.env.BASE_URL + "media/church-logo.png"} alt="" width="44" height="44" loading="lazy" />
+            <span>Проект Церкви Святой Троицы, Ярославль</span>
+          </div>
+          <a href="https://vk.ru/lucasthecreator" target="_blank" rel="noopener noreferrer">
+            Поддержать проект <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </footer>

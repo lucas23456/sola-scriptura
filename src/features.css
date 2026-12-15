@@ -72,13 +72,6 @@
   width: 44%;
   text-align: center;
 }
-.concordance small {
-  color: #c6c6c6;
-  margin-bottom: 0.4em;
-}
-.concordance small + span + small {
-  margin-top: 1.5em;
-}
 .word .art small,
 .word .art em {
   color: #c6c6c6;
@@ -319,7 +312,7 @@
 .features .offline {
   align-items: flex-end;
   grid-column: 2;
-  grid-row: 3 / span 2;
+  grid-row: 3;
 }
 .offline .art, .offline .art::after {
   position: absolute;
@@ -344,7 +337,7 @@
 .morph .copy button svg {
   background: white;
 }
-.morph .art, .concordance .art {
+.morph .art {
   flex: none;
   width: 42%;
   padding: 0 4%;
@@ -357,12 +350,6 @@
   font-size: 0.68em;
   color: var(--muted);
   margin-top: 0.45em;
-}
-.concordance .art {
-  font-size: clamp(16px, 1.4vw, 22px);
-}
-.concordance u {
-  text-underline-offset: 0.14em;
 }
 @media (max-width: 850px) {
   .features .offline {

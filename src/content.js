@@ -1,134 +1,81 @@
-export const stories = [
-  {
-    photo: "sermon",
-    position: 5,
-    quote: "Блаженны чистые сердцем",
-    ref: "Матфея 5:8",
-    art: "Карл Блох. Нагорная проповедь",
-    file: "Bloch-SermonOnTheMount.jpg",
-  },
-  {
-    photo: "storm",
-    position: 76,
-    quote: "И сделалась великая тишина",
-    ref: "Марка 4:39",
-    art: "Рембрандт. Христос во время шторма на море Галилейском",
-    file: "Rembrandt_-_Christ_in_the_Storm_on_the_Sea_of_Galilee.jpeg",
-  },
-  {
-    photo: "tower",
-    position: 45,
-    quote: "Построим себе город и башню",
-    ref: "Бытие 11:4",
-    art: "Питер Брейгель Старший. Вавилонская башня",
-    file: "Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project.jpg",
-  },
-  {
-    photo: "son",
-    position: 48,
-    quote: "Встану, пойду к отцу моему",
-    ref: "Луки 15:18",
-    art: "Рембрандт. Возвращение блудного сына",
-    file: "Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
-  },
-];
-export const paintings = [
-  ...stories,
-  {
-    photo: "law",
-    art: "Рембрандт. Моисей разбивает скрижали Завета",
-    file: "Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
-  },
-  {
-    photo: "evangelist",
-    art: "Доменикино. Иоанн Богослов",
-    file: "Zampieri_St_John_Evangelist.jpg",
-  },
-];
 export const tour = [
-  {
-    id: "reader",
-    title: "Чтение",
-    copy: "Настройте размер текста и выберите светлую или тёмную тему.",
-    image: "/media/reader-preview.webp",
-  },
   {
     id: "parallel",
     title: "Переводы",
-    copy: "Сравнивайте переводы одной главы в колонках с общей прокруткой.",
-    image: "/media/parallel-preview.webp",
+    copy: "Несколько переводов одной главы рядом, с общей прокруткой.",
+    image: import.meta.env.BASE_URL + "media/parallel-preview.webp",
   },
   {
     id: "commentary",
     title: "Толкования",
-    copy: "Выберите стих, чтобы открыть комментарии к нему рядом с текстом главы.",
-    image: "/media/commentary-preview.webp",
+    copy: "Не поняли место? Пояснение откроется рядом со стихом.",
+    image: import.meta.env.BASE_URL + "media/commentary-preview.webp",
   },
   {
     id: "hebrew",
     title: "Иврит",
-    copy: "Сопоставляйте Синодальный перевод с еврейским текстом и огласовками.",
-    image: "/media/hebrew-preview.webp",
+    copy: "Читайте Ветхий Завет на языке оригинала, даже если не знаете иврит.",
+    image: import.meta.env.BASE_URL + "media/hebrew-preview.webp",
   },
   {
     id: "strong",
     title: "Словарь",
-    copy: "Нажмите на слово, чтобы увидеть его исходную форму, транслитерацию и значение.",
-    image: "/media/strong-preview.webp",
+    copy: "Нажмите на слово и узнайте, что оно значит в оригинале.",
+    image: import.meta.env.BASE_URL + "media/strong-preview.webp",
   },
   {
     id: "strong-occurrences",
     title: "Симфония",
-    copy: "Симфония показывает все стихи, где встречается выбранное слово оригинала.",
-    image: "/media/strong-occurrences-preview.webp",
+    copy: "Все места Библии, где встречается нужное слово.",
+    image: import.meta.env.BASE_URL + "media/strong-occurrences-preview.webp",
   },
   {
     id: "search",
     title: "Поиск",
-    copy: "Нажмите Ctrl + K, чтобы найти фразу или перейти к нужному стиху.",
-    image: "/media/search-preview.webp",
+    copy: "Найдите слово или фразу по всей Библии.",
+    image: import.meta.env.BASE_URL + "media/search-preview.webp",
   },
   {
     id: "geography",
     title: "География",
-    copy: "Проследите путешествия Павла по карте и откройте стихи об отмеченных городах.",
-    image: null, // TODO: добавить снимок «География»
+    copy: "События Писания на карте.",
+    image: import.meta.env.BASE_URL + "media/geography-preview.webp",
   },
   {
     id: "timeline",
     title: "Цари и пророки",
-    copy: "Сопоставьте время служения пророков с годами правления царей Израиля и Иудеи.",
-    image: null, // TODO: добавить снимок «Цари и пророки»
+    copy: "Кто правил, кто пророчествовал и в какие годы.",
+    image: import.meta.env.BASE_URL + "media/timeline-preview.webp",
   },
   {
     id: "cross-references",
     title: "Параллельные места",
-    copy: "Параллельные места — это ссылки на отрывки, связанные с выбранным стихом.",
-    image: null, // TODO: добавить снимок «Параллельные места»
+    copy: "Стихи, которые говорят о том же.",
+    image: import.meta.env.BASE_URL + "media/cross-references-preview.webp",
   },
   {
     id: "interlinear",
     title: "Подстрочник",
-    copy: "В подстрочнике под каждым словом оригинала указан его перевод.",
-    image: null, // TODO: добавить снимок «Подстрочник»
+    copy: "Русский перевод под каждым словом оригинала.",
+    image: import.meta.env.BASE_URL + "media/interlinear-preview.webp",
   },
   {
     id: "morphology",
     title: "Морфология",
-    copy: "Морфология показывает форму слова в стихе, например время и залог глагола.",
-    image: null, // TODO: добавить снимок «Морфология»
+    copy: "В какой форме стоит слово: время, число, род.",
+    image: import.meta.env.BASE_URL + "media/morphology-preview.webp",
   },
   {
     id: "grammar",
     title: "Грамматика",
-    copy: "От разбора греческого слова перейдите к соответствующей теме в учебнике.",
-    image: null, // TODO: добавить снимок «Грамматика»
+    copy: "Коротко о том, как устроен язык оригинала.",
+    image: import.meta.env.BASE_URL + "media/grammar-preview.webp",
   },
   {
     id: "annotations",
     title: "Заметки",
-    copy: "Выделите фразу цветом и сохраните рядом свою заметку.",
-    image: null, // TODO: добавить снимок «Заметки»
+    copy: "Записывайте мысли прямо у стиха. Они сохранятся там же.",
+    image: import.meta.env.BASE_URL + "media/annotations-preview.webp",
   },
 ];
 export const releases = "https://github.com/lucas23456/Bible-Releases/releases";
