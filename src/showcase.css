@@ -1,0 +1,106 @@
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  max-width: min(94vw, 58em);
+  margin: clamp(20px, 2.4vw, 40px) auto 0;
+  padding: 6px;
+  font-size: clamp(14px, 1.08vw, 17px);
+}
+.tabs button {
+  flex: none;
+  padding: 0.8em 1.2em;
+  min-height: 44px;
+  border-radius: 30px;
+  background: var(--paper);
+}
+.tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: white;
+}
+.tabs button[aria-selected="false"]:hover {
+  background: #0000001c;
+}
+.showcase [role="tabpanel"] {
+  width: min(94vw, 1540px);
+  margin: auto;
+}
+.showcase p {
+  margin: 1.2em auto 1.6em;
+  text-wrap: balance;
+  animation: hint 0.3s;
+}
+.screen, .missing-shot {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: min(3vw, 46px);
+  border-radius: clamp(16px, 2.6vw, 40px);
+  background: var(--paper);
+}
+.screen {
+  cursor: zoom-in;
+}
+.screen > svg {
+  position: absolute;
+  bottom: 1.3%;
+  right: 1%;
+  width: clamp(30px, 3.2vw, 48px);
+  height: auto;
+  padding: 0.5em;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 14px #0001;
+}
+/* The seven supplied 1600 × 1073 previews share a 1228 × 697 window at (186,188). */
+.app-shot {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1228 / 697;
+  border-radius: clamp(4px, 1vw, 18px);
+  box-shadow: 0 10px 24px #0002;
+}
+.app-shot img {
+  position: absolute;
+  width: calc(100% * 1600 / 1228);
+  top: calc(-100% * 188 / 697);
+  left: calc(-100% * 186 / 1228);
+  animation: appear 0.25s;
+}
+.missing-shot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  aspect-ratio: 1.68;
+  color: var(--muted);
+}
+.missing-shot svg {
+  width: 2em;
+  height: 2em;
+  stroke-width: 1.2;
+}
+.missing-shot h3 {
+  color: var(--ink);
+  font: 400 clamp(26px, 3.8vw, 66px)/1 var(--serif);
+  letter-spacing: -0.05em;
+}
+@media (max-width: 900px) {
+  .tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+  .showcase p {
+    min-height: 3lh;
+    display: grid;
+    place-items: center;
+    margin: 0.4em auto 0.85em;
+  }
+}

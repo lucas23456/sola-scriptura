@@ -1,54 +1,91 @@
 import React, { useState } from "react";
-import { Maximize2, ArrowUpRight } from "lucide-react";
+import { Image as ImageIcon, Maximize2, ArrowUpRight } from "lucide-react";
 import { tour } from "./content";
+import "./showcase.css";
+
+export function AppShot({ image, title }) {
+  return (
+    <span className="app-shot">
+      <img src={image} alt={title + " в Sola Scriptura"} loading="lazy" />
+    </span>
+  );
+}
 
 export default function Showcase({ open }) {
   const [active, select] = useState(0);
-  const [id, title, copy, detail] = tour[active];
-  const buttons = tour.map(([, label], i) => (
-    <button
-      key={label}
-      aria-pressed={i === active}
-      aria-controls="tour-view"
-      onClick={() => select(i)}
-    >
-      {label}
-    </button>
-  ));
+  function activate(tab, index) {
+    select(index);
+    const list = tab.parentElement;
+    if (list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
+    }
+  }
+
+  function navigate(event, index) {
+    const next = {
+      ArrowRight: (index + 1) % tour.length,
+      ArrowLeft: (index + tour.length - 1) % tour.length,
+      Home: 0,
+      End: tour.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    const tab = event.currentTarget.parentElement.children[next];
+    tab.focus({ preventScroll: true });
+    activate(tab, next);
+  }
+
   return (
     <section className="showcase reveal" id="app">
-      <h2>Внутри приложения</h2>
-      <div className="tabs" role="group" aria-label="Возможности приложения">
-        {buttons.slice(0, -2)}
-        <span className="last-tools">{buttons.slice(-2)}</span>
+      <h2 id="tour-heading">Внутри приложения</h2>
+      <div className="tabs" role="tablist" aria-labelledby="tour-heading">
+        {tour.map(({ id, title }, i) => (
+          <button
+            key={id}
+            role="tab"
+            id={"tab-" + id}
+            aria-selected={i === active}
+            aria-controls={"panel-" + id}
+            tabIndex={i === active ? 0 : -1}
+            onKeyDown={(event) => navigate(event, i)}
+            onClick={(event) => activate(event.currentTarget, i)}
+          >
+            {title}
+          </button>
+        ))}
       </div>
-      <div id="tour-view" aria-live="polite">
-        {detail ? (
-          <div className="tour-detail" key={id}>
-            <h3>{detail.example}</h3>
-            <p>{copy}</p>
-          </div>
-        ) : (
-          <>
-            <button
-              className="screen"
-              aria-label="Увеличить снимок экрана"
-              onClick={() => open({ type: "image", id, title })}
-            >
-              <img
-                key={id}
-                loading="lazy"
-                src={"/media/" + id + "-preview.webp"}
-                alt={title + " в Sola Scriptura"}
-              />
-              <span>
-                <Maximize2 />
-              </span>
-            </button>
-            <p key={id}>{copy}</p>
-          </>
-        )}
-      </div>
+      {tour.map(({ id, title, copy, image }, i) => (
+        <div
+          key={id}
+          role="tabpanel"
+          id={"panel-" + id}
+          aria-labelledby={"tab-" + id}
+          hidden={i !== active}
+          tabIndex={image ? undefined : 0}
+        >
+          {i === active && (
+            <>
+              <p>{copy}</p>
+              {image ? (
+                <button
+                  className="screen"
+                  aria-label={"Увеличить снимок экрана — " + title}
+                  onClick={() => open({ type: "image", image, title })}
+                >
+                  <AppShot image={image} title={title} />
+                  <Maximize2 />
+                </button>
+              ) : (
+                <div className="missing-shot">
+                  <ImageIcon />
+                  <h3>{title}</h3>
+                  <span>Снимок экрана пока не добавлен</span>
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      ))}
     </section>
   );
 }
@@ -110,8 +147,8 @@ export function Features({ open }) {
               onClick={() =>
                 open({
                   type: "image",
-                  id: tour[index][0],
-                  title: tour[index][1],
+                  image: tour[index].image,
+                  title: tour[index].title,
                 })
               }
             >

@@ -89,10 +89,6 @@ dialog p {
   width: max(155%, 1150px);
   cursor: zoom-out;
 }
-.image img {
-  display: block;
-  width: 100%;
-}
 .reader {
   width: min(700px, 94vw);
 }

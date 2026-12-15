@@ -131,7 +131,6 @@
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .showcase .screen,
     .parallel .art div,
     #download img {
       animation: float-through linear both;

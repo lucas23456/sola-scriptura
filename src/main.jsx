@@ -11,7 +11,7 @@ import {
   Laptop,
 } from "lucide-react";
 import { paintings, downloads, version, releases } from "./content";
-import Showcase, { Features } from "./Showcase";
+import Showcase, { AppShot, Features } from "./Showcase";
 import Reader from "./Reader";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -157,7 +157,8 @@ function Modal({ info, close }) {
     <dialog
       className={info.type}
       ref={ref}
-      aria-labelledby="modal-title"
+      aria-labelledby={info.type === "image" ? undefined : "modal-title"}
+      aria-label={info.type === "image" ? info.title : undefined}
       onClose={close}
       onClick={(e) => {
         if (e.target === ref.current) ref.current.close();
@@ -190,11 +191,7 @@ function Modal({ info, close }) {
                 });
               }}
             >
-              <img
-                id="modal-title"
-                src={"/media/" + info.id + "-preview.webp"}
-                alt={info.title}
-              />
+              <AppShot image={info.image} title={info.title} />
             </button>
           </div>
         )}
