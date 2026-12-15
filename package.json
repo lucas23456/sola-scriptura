@@ -1,0 +1,20 @@
+{
+  "name": "sola-landing",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5187",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "description": "",
+  "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "lucide-react": "^1.92.0",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^6.4.6"
+  },
+  "private": true
+}

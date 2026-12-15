@@ -1,0 +1,207 @@
+dialog {
+  width: min(450px, 92vw);
+  max-width: 96vw;
+  max-height: 92svh;
+  border: 0;
+  border-radius: 28px;
+  padding: 0;
+  color: var(--ink);
+  animation: rise 0.35s;
+}
+dialog::backdrop {
+  background: #11111166;
+  backdrop-filter: blur(10px);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.panel {
+  padding: 42px 32px 32px;
+}
+dialog .close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  border-radius: 50%;
+  background: #f4f4f4;
+  width: 35px;
+  height: 35px;
+  z-index: 3;
+}
+dialog h2 {
+  font-size: 44px;
+  margin: 0 0 16px;
+}
+dialog p {
+  margin-bottom: 20px;
+}
+.platform {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 15px;
+  border-top: 1px solid #e6e6e6;
+  padding: 16px 5px;
+}
+.platform:hover {
+  background: #f6f6f6;
+}
+.platform span {
+  flex: 1;
+}
+.platform small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.platform img {
+  width: 48px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.all {
+  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+.image {
+  width: min(96vw, 133svh, 1600px);
+  background: none;
+  border-radius: 20px;
+}
+.image .panel {
+  padding: 0;
+}
+.image-scroll {
+  overflow: auto;
+  max-height: 90svh;
+  overscroll-behavior: contain;
+}
+.image-scroll button {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.image-scroll .zoomed {
+  width: max(155%, 1150px);
+  cursor: zoom-out;
+}
+.image img {
+  display: block;
+  width: 100%;
+}
+.reader {
+  width: min(700px, 94vw);
+}
+.reader .panel {
+  height: min(820px, 90svh);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+.reader-head {
+  padding: 26px 26px 12px;
+}
+.reader-head h2 {
+  font-size: 30px;
+  margin: 0 35px 20px 0;
+}
+.reader .search {
+  --q: 11px;
+  background: var(--paper);
+  font-size: 16px;
+}
+.chapter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+  padding: 8px 0;
+}
+.chapter button {
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.back {
+  font-size: 14px;
+  color: var(--muted);
+  padding: 6px;
+}
+.passage {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 32px 45px;
+}
+.passage p,
+.passage mark,
+.passage .hit {
+  display: block;
+  color: var(--ink);
+  font: 22px/1.42 var(--serif);
+  letter-spacing: -0.012em;
+  padding: 6px 9px;
+  margin: 0;
+  white-space: pre-wrap;
+}
+.passage sup {
+  font: 13px Arial;
+  color: #666666;
+}
+.passage mark {
+  background: #ebebeb;
+  border-radius: 10px;
+}
+.passage .hit {
+  text-align: left;
+  font-size: 20px;
+  width: 100%;
+  margin-top: 12px;
+  border-top: 1px solid #ebebeb;
+}
+.hit:hover {
+  background: #f9f9f9;
+}
+.hit b {
+  display: block;
+  font: 600 14px Arial;
+  margin: 8px 0;
+}
+.passage .more {
+  margin-top: 12px;
+}
+@media (max-width: 640px) {
+  .reader-head {
+    padding: 22px 14px 10px;
+  }
+  .reader-head h2 {
+    font-size: 24px;
+  }
+  .reader .search {
+    --q: 10px;
+  }
+  .passage {
+    padding: 14px 12px 30px;
+  }
+  .passage p,
+  .passage mark {
+    font-size: 20px;
+  }
+  .panel {
+    padding: 44px 20px 24px;
+  }
+  dialog h2 {
+    font-size: 36px;
+  }
+  .image .close {
+    right: 6px;
+    top: 6px;
+    width: 26px;
+    height: 26px;
+  }
+}

@@ -1,0 +1,278 @@
+import React, { useEffect, useRef, useState } from "react";
+import { createRoot } from "react-dom/client";
+import {
+  ArrowDownToLine,
+  ArrowUpRight,
+  ChevronDown,
+  Search,
+  X,
+  Monitor,
+  Smartphone,
+  Laptop,
+} from "lucide-react";
+import { paintings, downloads, version, releases } from "./content";
+import Showcase, { Features } from "./Showcase";
+import Reader from "./Reader";
+import "@fontsource/instrument-serif/latin-400.css";
+import "@fontsource/instrument-serif/latin-400-italic.css";
+import "./style.css";
+import Folio from "./Folio";
+import "./folio.css";
+import "./navigation.css";
+import "./features.css";
+
+function Navigation({ open, download }) {
+  const [expanded, toggle] = useState(false);
+  const bar = useRef(null);
+  const trigger = useRef(null);
+  useEffect(() => {
+    if (!expanded) return;
+    const dismiss = (e) => {
+      if (!bar.current.contains(e.target)) toggle(false);
+    };
+    const escape = (e) => {
+      if (e.key === "Escape") {
+        toggle(false);
+        trigger.current.focus();
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("focusin", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("focusin", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [expanded]);
+  return (
+    <nav className="bar" ref={bar} aria-label="Основное меню">
+      <a
+        className="home"
+        href="#top"
+        aria-label="Sola Scriptura — в начало"
+        onClick={() => toggle(false)}
+      >
+        <img src="/media/heart.png" alt="" />
+      </a>
+      <button
+        className="menu-toggle"
+        ref={trigger}
+        aria-expanded={expanded}
+        aria-controls="sections"
+        onClick={() => toggle(!expanded)}
+      >
+        Меню <ChevronDown />
+      </button>
+      <div
+        id="sections"
+        className={expanded ? "sections expanded" : "sections"}
+        onClick={() => toggle(false)}
+      >
+        <a href="#app">Обзор</a>
+        <a href="#study">Возможности</a>
+        <button onClick={() => open({ type: "reader", text: "" })}>
+          <Search />
+          Поиск
+        </button>
+      </div>
+      <button
+        className="primary"
+        onClick={() => {
+          toggle(false);
+          download();
+        }}
+      >
+        Скачать <ArrowDownToLine />
+      </button>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <header id="top" className="hero">
+      <div className="heading">
+        <h1 lang="la">
+          <span>Sola</span> <em>Scriptura</em>
+        </h1>
+        <p>Приложение для чтения и&nbsp;изучения Библии</p>
+      </div>
+    </header>
+  );
+}
+
+function Downloads() {
+  return (
+    <>
+      <h2 id="modal-title">
+        Скачать
+        <br />
+        Sola Scriptura
+      </h2>
+      <p>Версия {version} · Бесплатно</p>
+      {downloads.map(([platform, details, file]) => {
+        const Icon =
+          platform === "Android"
+            ? Smartphone
+            : platform === "Windows"
+              ? Monitor
+              : Laptop;
+        return (
+          <a
+            className="platform"
+            key={file}
+            href={releases + "/download/v" + version + "/" + file}
+          >
+            <Icon />
+            <span>
+              {platform}
+              <small>{details}</small>
+            </span>
+            <ArrowDownToLine />
+          </a>
+        );
+      })}
+      <a className="all" href={releases}>
+        Все выпуски на GitHub <ArrowUpRight />
+      </a>
+    </>
+  );
+}
+
+function Modal({ info, close }) {
+  const ref = useRef();
+  const [zoom, setZoom] = useState(false);
+  useEffect(() => {
+    ref.current.showModal();
+  }, []);
+  return (
+    <dialog
+      className={info.type}
+      ref={ref}
+      aria-labelledby="modal-title"
+      onClose={close}
+      onClick={(e) => {
+        if (e.target === ref.current) ref.current.close();
+      }}
+    >
+      <div className="panel">
+        <button
+          className="close"
+          aria-label="Закрыть"
+          onClick={() => ref.current.close()}
+        >
+          <X />
+        </button>
+        {info.type === "reader" && <Reader initial={info.text} />}
+        {info.type === "download" && <Downloads />}
+        {info.type === "image" && (
+          <div className="image-scroll">
+            <button
+              className={zoom ? "zoomed" : ""}
+              aria-label={zoom ? "Уменьшить" : "Увеличить"}
+              onClick={(e) => {
+                const box = e.currentTarget.parentElement;
+                const rect = e.currentTarget.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width,
+                  y = (e.clientY - rect.top) / rect.height;
+                setZoom(!zoom);
+                requestAnimationFrame(() => {
+                  box.scrollLeft = x * box.scrollWidth - box.clientWidth / 2;
+                  box.scrollTop = y * box.scrollHeight - box.clientHeight / 2;
+                });
+              }}
+            >
+              <img
+                id="modal-title"
+                src={"/media/" + info.id + "-preview.webp"}
+                alt={info.title}
+              />
+            </button>
+          </div>
+        )}
+        {info.type === "art" && (
+          <>
+            <h2 id="modal-title">Картины</h2>
+            {paintings.map((story) => (
+              <a
+                key={story.photo}
+                className="platform"
+                href={"https://commons.wikimedia.org/wiki/File:" + story.file}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img alt="" src={"/media/" + story.photo + ".jpg"} />
+                <span>{story.art}</span>
+                <ArrowUpRight />
+              </a>
+            ))}
+          </>
+        )}
+      </div>
+    </dialog>
+  );
+}
+
+function App() {
+  const [modal, open] = useState(null);
+  const download = () => open({ type: "download" });
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.classList.add("seen");
+          observer.unobserve(entry.target);
+        }
+    });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <>
+      <Navigation open={open} download={download} />
+      <main>
+        <Folio>
+          <Hero />
+        </Folio>
+        <Showcase open={open} />
+        <Features open={open} />
+        <section id="download" className="reveal">
+          <img src="/media/heart.png" alt="" loading="lazy" />
+          <h2>
+            Писание
+            <br />
+            всегда под рукой
+          </h2>
+          <p>Бесплатно для Windows, macOS и Android</p>
+          <button className="primary" onClick={download}>
+            Скачать Sola Scriptura <ArrowDownToLine />
+          </button>
+        </section>
+      </main>
+      <footer>
+        <nav>
+          <button onClick={() => open({ type: "reader", text: "" })}>
+            Поиск по Библии
+          </button>
+          <a href="#app">Обзор приложения</a>
+          <a href="#study">Возможности</a>
+          <a href={releases}>Обновления</a>
+          <button onClick={download}>Скачать</button>
+        </nav>
+        <a className="brand" href="#top">
+          Sola Scriptura
+        </a>
+        <div className="credits">
+          <span>© Sola Scriptura</span>
+          <button onClick={() => open({ type: "art" })}>Картины</button>
+          <a href="https://github.com/lucas23456/Bible-Releases">
+            GitHub <ArrowUpRight />
+          </a>
+        </div>
+      </footer>
+      {modal && <Modal info={modal} close={() => open(null)} />}
+    </>
+  );
+}
+createRoot(document.getElementById("root")).render(<App />);
