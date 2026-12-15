@@ -1,3 +1,4 @@
+import { BookOpen, ScrollText, Feather } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 
 // All layers share a single scroll position. Their endpoints are measured
@@ -96,15 +97,15 @@ export default function Folio({ children }) {
       <section className="intro">
         <h2 className="statement reveal">
           <span>
-            Читайте <i className="emoji bible" aria-hidden="true" /> Писание
+            Читайте <BookOpen aria-hidden="true" /> Писание
           </span>{" "}
           <span>в нескольких переводах,</span>{" "}
           <span>
-            изучайте <i className="emoji scroll" aria-hidden="true" /> слова
+            изучайте <ScrollText aria-hidden="true" /> слова
           </span>{" "}
           <span>оригинала и сверяйтесь</span>{" "}
           <span>
-            с <i className="emoji ink" aria-hidden="true" /> толкованиями.
+            с <Feather aria-hidden="true" /> толкованиями.
           </span>{" "}
           <span>Всё это работает</span> <span>без интернета.</span>
         </h2>

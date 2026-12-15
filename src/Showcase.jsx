@@ -25,7 +25,6 @@ export default function Showcase({ open }) {
       <div id="tour-view" aria-live="polite">
         {detail ? (
           <div className="tour-detail" key={id}>
-            <img src={"/media/" + detail.icon + ".png"} alt="" />
             <h3>{detail.example}</h3>
             <p>{copy}</p>
           </div>
