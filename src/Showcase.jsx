@@ -11,26 +11,6 @@ export function AppShot({ image, title }) {
   );
 }
 
-const androidShot = null; // TODO: добавить реальный снимок экрана Android.
-
-function MobilePreview() {
-  return (
-    <figure className="mobile-preview">
-      {androidShot ? (
-        <img src={androidShot} alt="Чтение Библии в Sola Scriptura на Android" />
-      ) : (
-        <div className="phone-frame" aria-hidden="true">
-          <ImageIcon />
-        </div>
-      )}
-      <figcaption>
-        <h3>Sola Scriptura для Android</h3>
-        {!androidShot && <span>Снимок мобильного интерфейса пока не добавлен</span>}
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function Showcase({ open }) {
   const [active, select] = useState(0);
   function activate(tab, index) {
@@ -108,7 +88,6 @@ export default function Showcase({ open }) {
           )}
         </div>
       ))}
-      <MobilePreview />
     </section>
   );
 }

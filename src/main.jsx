@@ -11,7 +11,6 @@ import {
 } from "lucide-react";
 import { paintings, downloads, version, releases, sizeLabel } from "./content";
 import Showcase, { AppShot, Features } from "./Showcase";
-import Library from "./Library";
 import Reader from "./Reader";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -247,7 +246,6 @@ function App() {
         </Folio>
         <Showcase open={open} />
         <Features open={open} />
-        <Library />
         <section id="download" className="reveal">
           <img src="/media/heart.png" alt="" loading="lazy" />
           <h2>

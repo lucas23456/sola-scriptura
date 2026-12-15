@@ -143,31 +143,3 @@ export const downloads = [
 
 export const sizeLabel = (bytes) =>
   Math.round(bytes / 1e6).toLocaleString("ru-RU") + " МБ";
-
-export const minimumOS = {
-  Windows: null, // TODO: подтвердить минимальную версию Windows.
-  macOS: null, // TODO: подтвердить минимальную версию macOS.
-  Android: "7.0 и новее", // android/variables.gradle, minSdkVersion 24
-};
-
-// BibleQuoteModern/public/mobile-data/manifest.json, categories bible and commentary.
-export const library = [
-  [
-    "Переводы и тексты",
-    [
-      "Синодальный перевод с номерами Стронга, Новый русский перевод, Новый Завет в переводе епископа Кассиана, Танах в переводе Давида Йосифона.",
-      "Новый Завет на церковнославянском, греческо-русские подстрочники Нового и Ветхого Заветов.",
-      "Иврит — Biblia Hebraica Stuttgartensia и Hebrew Old Testament.",
-      "Греческий — Септуагинта, NA26/27, Textus Receptus, Текст большинства, издание Весткотта и Хорта, Новый Завет с морфологическим разбором.",
-      "Английский — Bible in Basic English, King James Version, NASB, NIV, Revised Standard Version, переводы Дарби и Уэбстера.",
-    ],
-  ],
-  [
-    "Толкования",
-    [
-      "«Толковая Библия» Лопухина, комментарии Баркли, Мэтью Генри, Уильяма МакДональда, Джона МакАртура и Н. Т. Райта.",
-      "Толкования Иоанна Златоуста, Ефрема Сирина, Феофилакта Болгарского, Василия Великого и Иеронима Стридонского.",
-      "Комментарии Новой Женевской Библии, «Библия говорит сегодня», Далласский и культурно-исторический комментарии.",
-    ],
-  ],
-];

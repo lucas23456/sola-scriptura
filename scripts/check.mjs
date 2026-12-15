@@ -135,7 +135,7 @@ async function check(width, height) {
   await previewButton.click();
   assert.notEqual(await previewButton.getAttribute("aria-label"), before);
   await close();
-  for (const item of await locate("details summary").all()) await item.click();
+  assert.equal(await locate(".trust, .mobile-preview").count(), 0);
   await locate(".credits button").click();
   assert.equal(await locate("dialog.art a").count(), 6);
   await close();
