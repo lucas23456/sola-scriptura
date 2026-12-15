@@ -91,29 +91,29 @@ export default function Showcase({ open }) {
 }
 
 const features = [
-  [
-    "parallel",
-    "Одна глава, два перевода",
-    "Сравнивайте Синодальный перевод с оригиналом. При прокрутке обе колонки движутся вместе.",
-    1,
-  ],
-  [
-    "word",
-    "Что значит это слово?",
-    "По номеру Стронга найдите значение слова и другие стихи, где оно встречается.",
-    4,
-  ],
-  [
-    "notes",
-    "Толкования рядом с текстом",
-    "Выберите стих, чтобы читать комментарий Лопухина или Баркли рядом с главой.",
-    2,
-  ],
+  ["parallel", "Одна глава, два перевода", "Сравнивайте стихи в двух колонках.", "parallel"],
+  ["word", "Что значит это слово?", "Откройте словарь по номеру Стронга.", "strong"],
+  ["notes", "Толкования рядом с текстом", "Читайте пояснения к выбранному стиху.", "commentary"],
+  ["morph", "Иврит и греческий", "Изучайте морфологию слов оригинала.", "morphology"],
+  ["offline", "Без интернета", "Читайте Библию без подключения к сети.", "download"],
+  ["concordance", "Поиск по Библии и симфония", "Найдите все стихи с одним словом.", "search"],
 ];
+
 export function Features({ open }) {
+  function explore(target) {
+    if (target === "download") return open({ type: "download" });
+    if (target === "search") return open({ type: "reader", text: "" });
+    const item = tour.find(({ id }) => id === target);
+    if (item.image) return open({ type: "image", ...item });
+    const tab = document.getElementById("tab-" + target);
+    tab.click();
+    tab.focus({ preventScroll: true });
+    document.getElementById("app").scrollIntoView();
+  }
+
   return (
     <section className="features reveal" id="study" aria-label="Возможности">
-      {features.map(([kind, title, body, index]) => (
+      {features.map(([kind, title, body, target]) => (
         <article className={kind} key={kind}>
           <div className="art" aria-hidden="true">
             {kind === "parallel" && (
@@ -133,9 +133,21 @@ export function Features({ open }) {
                 <em>слово</em>
               </>
             )}
-            {kind === "notes" && (
+            {kind === "notes" && <img src="/media/son.jpg" loading="lazy" alt="" />}
+            {kind === "offline" && <img src="/media/storm.jpg" loading="lazy" alt="" />}
+            {kind === "morph" && (
               <>
-                <img src="/media/son.jpg" loading="lazy" alt="" />
+                <span lang="he" dir="rtl">בָּרָא</span>
+                <span lang="grc">ἐποίησεν</span>
+                <em>сотворил</em>
+              </>
+            )}
+            {kind === "concordance" && (
+              <>
+                <small>Ин 1:1</small>
+                <span>В начале было <u>Слово</u></span>
+                <small>Ин 1:14</small>
+                <span>И <u>Слово</u> стало плотию</span>
               </>
             )}
           </div>
@@ -143,14 +155,8 @@ export function Features({ open }) {
             <h3>{title}</h3>
             <p>{body}</p>
             <button
-              aria-label={"Посмотреть в приложении — " + title}
-              onClick={() =>
-                open({
-                  type: "image",
-                  image: tour[index].image,
-                  title: tour[index].title,
-                })
-              }
+              aria-label={target === "download" ? "Скачать для чтения без интернета" : title}
+              onClick={() => explore(target)}
             >
               <ArrowUpRight />
             </button>
