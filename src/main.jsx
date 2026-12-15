@@ -10,8 +10,9 @@ import {
   Smartphone,
   Laptop,
 } from "lucide-react";
-import { paintings, downloads, version, releases } from "./content";
+import { paintings, downloads, version, releases, sizeLabel } from "./content";
 import Showcase, { AppShot, Features } from "./Showcase";
+import Library from "./Library";
 import Reader from "./Reader";
 import "@fontsource/instrument-serif/latin-400.css";
 import "@fontsource/instrument-serif/latin-400-italic.css";
@@ -118,7 +119,7 @@ function Downloads() {
         Sola Scriptura
       </h2>
       <p>Версия {version} · Бесплатно</p>
-      {downloads.map(([platform, details, file]) => {
+      {downloads.map(([platform, details, file, bytes]) => {
         const Icon =
           platform === "Android"
             ? Smartphone
@@ -134,7 +135,7 @@ function Downloads() {
             <Icon />
             <span>
               {platform}
-              <small>{details}</small>
+              <small>{details} · {sizeLabel(bytes)}</small>
             </span>
             <ArrowDownToLine />
           </a>
@@ -241,6 +242,7 @@ function App() {
         </Folio>
         <Showcase open={open} />
         <Features open={open} />
+        <Library />
         <section id="download" className="reveal">
           <img src="/media/heart.png" alt="" loading="lazy" />
           <h2>

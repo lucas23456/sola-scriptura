@@ -133,9 +133,41 @@ export const tour = [
 ];
 export const releases = "https://github.com/lucas23456/Bible-Releases/releases";
 export const version = "1.0.2";
+// GitHub Releases v1.0.2, asset sizes in bytes.
 export const downloads = [
-  ["Windows", "Установщик · EXE", "Bible-Setup-" + version + ".exe"],
-  ["macOS", "Apple Silicon · DMG", "Bible-" + version + "-arm64.dmg"],
-  ["macOS", "Intel · DMG", "Bible-" + version + "-x64.dmg"],
-  ["Android", "Приложение · APK", "Bible-Android-" + version + ".apk"],
+  ["Windows", "Установщик · EXE", `Bible-Setup-${version}.exe`, 1050142842],
+  ["macOS", "Apple Silicon · DMG", `Bible-${version}-arm64.dmg`, 993235677],
+  ["macOS", "Intel · DMG", `Bible-${version}-x64.dmg`, 1000075066],
+  ["Android", "Приложение · APK", `Bible-Android-${version}.apk`, 203201925],
+];
+
+export const sizeLabel = (bytes) =>
+  Math.round(bytes / 1e6).toLocaleString("ru-RU") + " МБ";
+
+export const minimumOS = {
+  Windows: null, // TODO: подтвердить минимальную версию Windows.
+  macOS: null, // TODO: подтвердить минимальную версию macOS.
+  Android: "7.0 и новее", // android/variables.gradle, minSdkVersion 24
+};
+
+// BibleQuoteModern/public/mobile-data/manifest.json, categories bible and commentary.
+export const library = [
+  [
+    "Переводы и тексты",
+    [
+      "Синодальный перевод с номерами Стронга, Новый русский перевод, Новый Завет в переводе епископа Кассиана, Танах в переводе Давида Йосифона.",
+      "Новый Завет на церковнославянском, греческо-русские подстрочники Нового и Ветхого Заветов.",
+      "Иврит — Biblia Hebraica Stuttgartensia и Hebrew Old Testament.",
+      "Греческий — Септуагинта, NA26/27, Textus Receptus, Текст большинства, издание Весткотта и Хорта, Новый Завет с морфологическим разбором.",
+      "Английский — Bible in Basic English, King James Version, NASB, NIV, Revised Standard Version, переводы Дарби и Уэбстера.",
+    ],
+  ],
+  [
+    "Толкования",
+    [
+      "«Толковая Библия» Лопухина, комментарии Баркли, Мэтью Генри, Уильяма МакДональда, Джона МакАртура и Н. Т. Райта.",
+      "Толкования Иоанна Златоуста, Ефрема Сирина, Феофилакта Болгарского, Василия Великого и Иеронима Стридонского.",
+      "Комментарии Новой Женевской Библии, «Библия говорит сегодня», Далласский и культурно-исторический комментарии.",
+    ],
+  ],
 ];
