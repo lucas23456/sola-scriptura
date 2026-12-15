@@ -89,7 +89,7 @@ function Navigation({ open, download }) {
   );
 }
 
-function Hero() {
+function Hero({ download }) {
   return (
     <header id="top" className="hero">
       <div className="heading">
@@ -97,6 +97,13 @@ function Hero() {
           <span>Sola</span> <em>Scriptura</em>
         </h1>
         <p>Приложение для чтения и&nbsp;изучения Библии</p>
+        <div className="hero-actions">
+          <button className="primary" onClick={download}>
+            Скачать <ArrowDownToLine />
+          </button>
+          <a href="#study">Смотреть возможности</a>
+        </div>
+        <small>Windows · macOS · Android · бесплатно</small>
       </div>
     </header>
   );
@@ -233,7 +240,7 @@ function App() {
       <Navigation open={open} download={download} />
       <main>
         <Folio>
-          <Hero />
+          <Hero download={download} />
         </Folio>
         <Showcase open={open} />
         <Features open={open} />

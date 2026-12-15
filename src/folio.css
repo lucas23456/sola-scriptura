@@ -19,7 +19,7 @@
 }
 .heading h1 {
   font:
-    normal 400 min(17.5vw, 34svh)/0.82 "Instrument Serif",
+    normal 400 min(17.5vw, 29svh)/0.82 "Instrument Serif",
     var(--serif);
   letter-spacing: -0.041em;
   color: #101010;
@@ -35,12 +35,39 @@
   animation-delay: 0.1s;
 }
 .heading p {
-  margin: min(5.2vw, 9svh) auto 0;
+  margin: min(5vw, 8svh) auto 0;
   font-size: clamp(16px, 1.42vw, 26px);
   line-height: 1.24;
   letter-spacing: -0.04em;
   text-wrap: balance;
   animation: rise 0.75s 0.2s both;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 32px);
+  margin: clamp(16px, 2.8svh, 34px) auto 12px;
+  font-size: clamp(14px, 1.15vw, 20px);
+}
+.hero-actions .primary {
+  font-size: inherit;
+}
+.hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-color: #0004;
+  text-underline-offset: 0.3em;
+}
+.hero-actions a:hover {
+  text-decoration-color: currentColor;
+}
+.heading small {
+  color: var(--muted);
+  font-size: clamp(13px, 0.95vw, 16px);
+  letter-spacing: -0.015em;
 }
 .intro {
   padding: clamp(155px, 17vw, 360px) 0;
@@ -159,15 +186,15 @@
   }
   .folio .hero {
     min-height: calc(100svh - 20px);
-    padding: 90px 0 calc(var(--figure-width) * 1.18);
+    padding: 90px 0 calc(var(--figure-width) * 1.36);
   }
   .heading h1 {
-    font-size: min(26.5vw, 21svh);
+    font-size: min(26.5vw, 18svh);
   }
   .heading p {
     font-size: clamp(16px, 4.2vw, 22px);
     max-width: 16em;
-    margin-top: 8vw;
+    margin-top: min(8vw, 5svh);
   }
 
   .intro {
@@ -179,7 +206,7 @@
     padding: 0 4vw;
   }
   .figures {
-    inset: calc(100svh - var(--figure-width) * 1.42) 0 auto;
+    inset: calc(100svh - var(--figure-width) * 1.27) 0 auto;
     width: 100%;
   }
   .figures img:first-child {
