@@ -223,10 +223,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .figures img {
-    transform: none !important;
+  .figures img:first-child,
+  .figures img:last-child {
+    transform: none;
   }
   .folio .heading {
-    translate: none !important;
+    translate: none;
   }
 }

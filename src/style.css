@@ -113,6 +113,15 @@ svg {
   background: #eeeeee;
   padding: calc(5 * var(--h)) 0 calc(6 * var(--h));
 }
+.primary,
+.platform,
+footer nav > *,
+.credits button,
+.credits a,
+.bar .home,
+.menu-toggle {
+  min-height: 44px;
+}
 .primary {
   border-radius: 100px;
   padding: 1em 1.45em;
@@ -317,6 +326,7 @@ footer nav {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* biome-ignore-start lint/complexity/noImportantStyles: respect reduced motion even for component overrides */
   *,
   *:before,
   *:after {
@@ -324,6 +334,7 @@ footer nav {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  /* biome-ignore-end lint/complexity/noImportantStyles: end of accessibility overrides */
   .reveal {
     opacity: 1;
     transform: none;

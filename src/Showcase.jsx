@@ -11,6 +11,26 @@ export function AppShot({ image, title }) {
   );
 }
 
+const androidShot = null; // TODO: добавить реальный снимок экрана Android.
+
+function MobilePreview() {
+  return (
+    <figure className="mobile-preview">
+      {androidShot ? (
+        <img src={androidShot} alt="Чтение Библии в Sola Scriptura на Android" />
+      ) : (
+        <div className="phone-frame" aria-hidden="true">
+          <ImageIcon />
+        </div>
+      )}
+      <figcaption>
+        <h3>Sola Scriptura для Android</h3>
+        {!androidShot && <span>Снимок мобильного интерфейса пока не добавлен</span>}
+      </figcaption>
+    </figure>
+  );
+}
+
 export default function Showcase({ open }) {
   const [active, select] = useState(0);
   function activate(tab, index) {
@@ -41,6 +61,7 @@ export default function Showcase({ open }) {
       <div className="tabs" role="tablist" aria-labelledby="tour-heading">
         {tour.map(({ id, title }, i) => (
           <button
+            type="button"
             key={id}
             role="tab"
             id={"tab-" + id}
@@ -68,6 +89,7 @@ export default function Showcase({ open }) {
               <p>{copy}</p>
               {image ? (
                 <button
+                  type="button"
                   className="screen"
                   aria-label={"Увеличить снимок экрана — " + title}
                   onClick={() => open({ type: "image", image, title })}
@@ -86,17 +108,33 @@ export default function Showcase({ open }) {
           )}
         </div>
       ))}
+      <MobilePreview />
     </section>
   );
 }
 
 const features = [
-  ["parallel", "Одна глава, два перевода", "Сравнивайте стихи в двух колонках.", "parallel"],
+  [
+    "parallel",
+    "Одна глава, два перевода",
+    "Сравнивайте стихи в двух колонках.",
+    "parallel",
+  ],
   ["word", "Что значит это слово?", "Откройте словарь по номеру Стронга.", "strong"],
-  ["notes", "Толкования рядом с текстом", "Читайте пояснения к выбранному стиху.", "commentary"],
+  [
+    "notes",
+    "Толкования рядом с текстом",
+    "Читайте пояснения к выбранному стиху.",
+    "commentary",
+  ],
   ["morph", "Иврит и греческий", "Изучайте морфологию слов оригинала.", "morphology"],
   ["offline", "Без интернета", "Читайте Библию без подключения к сети.", "download"],
-  ["concordance", "Поиск по Библии и симфония", "Найдите все стихи с одним словом.", "search"],
+  [
+    "concordance",
+    "Поиск по Библии и симфония",
+    "Найдите все стихи с одним словом.",
+    "search",
+  ],
 ];
 
 export function Features({ open }) {
@@ -137,7 +175,9 @@ export function Features({ open }) {
             {kind === "offline" && <img src="/media/storm.jpg" loading="lazy" alt="" />}
             {kind === "morph" && (
               <>
-                <span lang="he" dir="rtl">בָּרָא</span>
+                <span lang="he" dir="rtl">
+                  בָּרָא
+                </span>
                 <span lang="grc">ἐποίησεν</span>
                 <em>сотворил</em>
               </>
@@ -145,9 +185,13 @@ export function Features({ open }) {
             {kind === "concordance" && (
               <>
                 <small>Ин 1:1</small>
-                <span>В начале было <u>Слово</u></span>
+                <span>
+                  В начале было <u>Слово</u>
+                </span>
                 <small>Ин 1:14</small>
-                <span>И <u>Слово</u> стало плотию</span>
+                <span>
+                  И <u>Слово</u> стало плотию
+                </span>
               </>
             )}
           </div>
@@ -155,7 +199,10 @@ export function Features({ open }) {
             <h3>{title}</h3>
             <p>{body}</p>
             <button
-              aria-label={target === "download" ? "Скачать для чтения без интернета" : title}
+              type="button"
+              aria-label={
+                target === "download" ? "Скачать для чтения без интернета" : title
+              }
               onClick={() => explore(target)}
             >
               <ArrowUpRight />

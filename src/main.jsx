@@ -70,14 +70,11 @@ function Navigation({ open, download }) {
         }
       }}
     >
-      <a
-        className="home"
-        href="#top"
-        aria-label="Sola Scriptura — в начало"
-      >
+      <a className="home" href="#top" aria-label="Sola Scriptura — в начало">
         <img src="/media/heart.png" alt="" />
       </a>
-      <button type="button"
+      <button
+        type="button"
         className="menu-toggle"
         ref={trigger}
         aria-expanded={expanded}
@@ -86,16 +83,10 @@ function Navigation({ open, download }) {
       >
         Меню <ChevronDown />
       </button>
-      <div
-        id="sections"
-        className={expanded ? "sections expanded" : "sections"}
-      >
+      <div id="sections" className={expanded ? "sections expanded" : "sections"}>
         <Links open={open} />
       </div>
-      <button type="button"
-        className="primary"
-        onClick={download}
-      >
+      <button type="button" className="primary" onClick={download}>
         Скачать <ArrowDownToLine />
       </button>
     </nav>
@@ -133,11 +124,7 @@ function Downloads() {
       <p>Версия {version} · Бесплатно</p>
       {downloads.map(([platform, details, file, bytes]) => {
         const Icon =
-          platform === "Android"
-            ? Smartphone
-            : platform === "Windows"
-              ? Monitor
-              : Laptop;
+          platform === "Android" ? Smartphone : platform === "Windows" ? Monitor : Laptop;
         return (
           <a
             className="platform"
@@ -147,7 +134,9 @@ function Downloads() {
             <Icon />
             <span>
               {platform}
-              <small>{details} · {sizeLabel(bytes)}</small>
+              <small>
+                {details} · {sizeLabel(bytes)}
+              </small>
             </span>
             <ArrowDownToLine />
           </a>
@@ -162,9 +151,13 @@ function Downloads() {
 
 function Modal({ info, close }) {
   const ref = useRef();
-  const [zoom, setZoom] = useState(false);
+  const [zoom, setZoom] = useState(
+    () => info.type === "image" && matchMedia("(max-width: 700px)").matches,
+  );
   useEffect(() => {
     ref.current.showModal();
+    const box = ref.current.querySelector(".image-scroll");
+    if (box) box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
   }, []);
   return (
     <dialog
@@ -176,7 +169,8 @@ function Modal({ info, close }) {
       closedby="any"
     >
       <div className="panel">
-        <button type="button"
+        <button
+          type="button"
           className="close"
           aria-label="Закрыть"
           onClick={() => ref.current.close()}
@@ -187,14 +181,15 @@ function Modal({ info, close }) {
         {info.type === "download" && <Downloads />}
         {info.type === "image" && (
           <div className="image-scroll">
-            <button type="button"
+            <button
+              type="button"
               className={zoom ? "zoomed" : ""}
               aria-label={zoom ? "Уменьшить" : "Увеличить"}
               onClick={(e) => {
                 const box = e.currentTarget.parentElement;
                 const rect = e.currentTarget.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width,
-                  y = (e.clientY - rect.top) / rect.height;
+                const x = e.detail ? (e.clientX - rect.left) / rect.width : 0.5;
+                const y = e.detail ? (e.clientY - rect.top) / rect.height : 0.5;
                 setZoom(!zoom);
                 requestAnimationFrame(() => {
                   box.scrollLeft = x * box.scrollWidth - box.clientWidth / 2;
@@ -269,14 +264,18 @@ function App() {
       <footer>
         <nav aria-label="Меню в подвале">
           <Links open={open} />
-          <button type="button" onClick={download}>Скачать</button>
+          <button type="button" onClick={download}>
+            Скачать
+          </button>
         </nav>
         <a className="brand" href="#top">
           Sola Scriptura
         </a>
         <div className="credits">
           <span>© Sola Scriptura</span>
-          <button type="button" onClick={() => open({ type: "art" })}>Картины</button>
+          <button type="button" onClick={() => open({ type: "art" })}>
+            Картины
+          </button>
           <a href="https://github.com/lucas23456/Bible-Releases">
             GitHub <ArrowUpRight />
           </a>

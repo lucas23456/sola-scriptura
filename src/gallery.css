@@ -68,7 +68,7 @@ dialog p {
   font-size: 14px;
 }
 .image {
-  width: min(96vw, 133svh, 1600px);
+  width: min(96vw, 1640px);
   background: none;
   border-radius: 20px;
 }
@@ -86,7 +86,7 @@ dialog p {
   cursor: zoom-in;
 }
 .image-scroll .zoomed {
-  width: max(155%, 1150px);
+  width: max(145%, 1150px);
   cursor: zoom-out;
 }
 .reader {
@@ -175,6 +175,9 @@ dialog p {
   .reader-head {
     padding: 22px 14px 10px;
   }
+  dialog h2 {
+    font-size: 36px;
+  }
   .reader-head h2 {
     font-size: 24px;
   }
@@ -191,13 +194,10 @@ dialog p {
   .panel {
     padding: 44px 20px 24px;
   }
-  dialog h2 {
-    font-size: 36px;
-  }
   .image .close {
     right: 6px;
     top: 6px;
-    width: 26px;
-    height: 26px;
+    width: 44px;
+    height: 44px;
   }
 }

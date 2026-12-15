@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5187",
-    "build": "vite build"
+    "build": "vite build",
+    "lint": "biome lint src scripts",
+    "test": "node scripts/check.mjs"
   },
   "keywords": [],
   "author": "",
@@ -16,5 +18,8 @@
     "react-dom": "^19.3.1",
     "vite": "^6.4.6"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11"
+  }
 }
