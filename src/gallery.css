@@ -146,7 +146,7 @@ dialog p {
   white-space: pre-wrap;
 }
 .passage sup {
-  font: 13px Arial;
+  font: 13px Arial, sans-serif;
   color: #666666;
 }
 .passage mark {
@@ -165,7 +165,7 @@ dialog p {
 }
 .hit b {
   display: block;
-  font: 600 14px Arial;
+  font: 600 14px Arial, sans-serif;
   margin: 8px 0;
 }
 .passage .more {

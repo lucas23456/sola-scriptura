@@ -4,7 +4,6 @@ import {
   ArrowDownToLine,
   ArrowUpRight,
   ChevronDown,
-  Search,
   X,
   Monitor,
   Smartphone,
@@ -22,6 +21,19 @@ import "./folio.css";
 import "./navigation.css";
 import "./features.css";
 
+function Links({ open }) {
+  return (
+    <>
+      <a href="#app">Обзор</a>
+      <a href="#study">Возможности</a>
+      <button type="button" onClick={() => open({ type: "reader", text: "" })}>
+        Поиск по Библии
+      </button>
+      <a href={releases}>Обновления</a>
+    </>
+  );
+}
+
 function Navigation({ open, download }) {
   const [expanded, toggle] = useState(false);
   const bar = useRef(null);
@@ -31,7 +43,7 @@ function Navigation({ open, download }) {
     const dismiss = (e) => {
       if (!bar.current.contains(e.target)) toggle(false);
     };
-    const escape = (e) => {
+    const dismissOnEscape = (e) => {
       if (e.key === "Escape") {
         toggle(false);
         trigger.current.focus();
@@ -39,24 +51,33 @@ function Navigation({ open, download }) {
     };
     document.addEventListener("pointerdown", dismiss);
     document.addEventListener("focusin", dismiss);
-    document.addEventListener("keydown", escape);
+    document.addEventListener("keydown", dismissOnEscape);
     return () => {
       document.removeEventListener("pointerdown", dismiss);
       document.removeEventListener("focusin", dismiss);
-      document.removeEventListener("keydown", escape);
+      document.removeEventListener("keydown", dismissOnEscape);
     };
   }, [expanded]);
   return (
-    <nav className="bar" ref={bar} aria-label="Основное меню">
+    <nav
+      className="bar"
+      ref={bar}
+      aria-label="Основное меню"
+      onClickCapture={(event) => {
+        if (expanded && !trigger.current.contains(event.target)) {
+          toggle(false);
+          trigger.current.focus({ preventScroll: true });
+        }
+      }}
+    >
       <a
         className="home"
         href="#top"
         aria-label="Sola Scriptura — в начало"
-        onClick={() => toggle(false)}
       >
         <img src="/media/heart.png" alt="" />
       </a>
-      <button
+      <button type="button"
         className="menu-toggle"
         ref={trigger}
         aria-expanded={expanded}
@@ -68,21 +89,12 @@ function Navigation({ open, download }) {
       <div
         id="sections"
         className={expanded ? "sections expanded" : "sections"}
-        onClick={() => toggle(false)}
       >
-        <a href="#app">Обзор</a>
-        <a href="#study">Возможности</a>
-        <button onClick={() => open({ type: "reader", text: "" })}>
-          <Search />
-          Поиск
-        </button>
+        <Links open={open} />
       </div>
-      <button
+      <button type="button"
         className="primary"
-        onClick={() => {
-          toggle(false);
-          download();
-        }}
+        onClick={download}
       >
         Скачать <ArrowDownToLine />
       </button>
@@ -99,7 +111,7 @@ function Hero({ download }) {
         </h1>
         <p>Приложение для чтения и&nbsp;изучения Библии</p>
         <div className="hero-actions">
-          <button className="primary" onClick={download}>
+          <button type="button" className="primary" onClick={download}>
             Скачать <ArrowDownToLine />
           </button>
           <a href="#study">Смотреть возможности</a>
@@ -161,12 +173,10 @@ function Modal({ info, close }) {
       aria-labelledby={info.type === "image" ? undefined : "modal-title"}
       aria-label={info.type === "image" ? info.title : undefined}
       onClose={close}
-      onClick={(e) => {
-        if (e.target === ref.current) ref.current.close();
-      }}
+      closedby="any"
     >
       <div className="panel">
-        <button
+        <button type="button"
           className="close"
           aria-label="Закрыть"
           onClick={() => ref.current.close()}
@@ -177,7 +187,7 @@ function Modal({ info, close }) {
         {info.type === "download" && <Downloads />}
         {info.type === "image" && (
           <div className="image-scroll">
-            <button
+            <button type="button"
               className={zoom ? "zoomed" : ""}
               aria-label={zoom ? "Уменьшить" : "Увеличить"}
               onClick={(e) => {
@@ -230,7 +240,7 @@ function App() {
           observer.unobserve(entry.target);
         }
     });
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    for (const el of document.querySelectorAll(".reveal")) observer.observe(el);
     return () => observer.disconnect();
   }, []);
   return (
@@ -251,27 +261,22 @@ function App() {
             всегда под рукой
           </h2>
           <p>Бесплатно для Windows, macOS и Android</p>
-          <button className="primary" onClick={download}>
+          <button type="button" className="primary" onClick={download}>
             Скачать Sola Scriptura <ArrowDownToLine />
           </button>
         </section>
       </main>
       <footer>
-        <nav>
-          <button onClick={() => open({ type: "reader", text: "" })}>
-            Поиск по Библии
-          </button>
-          <a href="#app">Обзор приложения</a>
-          <a href="#study">Возможности</a>
-          <a href={releases}>Обновления</a>
-          <button onClick={download}>Скачать</button>
+        <nav aria-label="Меню в подвале">
+          <Links open={open} />
+          <button type="button" onClick={download}>Скачать</button>
         </nav>
         <a className="brand" href="#top">
           Sola Scriptura
         </a>
         <div className="credits">
           <span>© Sola Scriptura</span>
-          <button onClick={() => open({ type: "art" })}>Картины</button>
+          <button type="button" onClick={() => open({ type: "art" })}>Картины</button>
           <a href="https://github.com/lucas23456/Bible-Releases">
             GitHub <ArrowUpRight />
           </a>

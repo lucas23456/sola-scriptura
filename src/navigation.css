@@ -5,6 +5,7 @@
   left: 50%;
   translate: -50% 0;
   display: flex;
+  width: max-content;
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 10px;
@@ -37,8 +38,12 @@
   border-radius: 30px;
   display: flex;
   align-items: center;
+  white-space: nowrap;
   gap: 6px;
   padding: 0.94em 1em;
+}
+.menu-toggle {
+  display: none;
 }
 .sections > :hover,
 .menu-toggle:hover {
@@ -48,9 +53,6 @@
   font: inherit;
   padding: 0.94em 1.28em;
   gap: 0.65em;
-}
-.menu-toggle {
-  display: none;
 }
 .menu-toggle svg {
   transition: transform 0.35s;
@@ -71,7 +73,7 @@
     padding-top: max(90px, calc(6 * var(--h)));
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .bar {
     top: 16px;
     gap: 4px;
