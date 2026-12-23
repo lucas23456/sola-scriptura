@@ -6,6 +6,30 @@ export const tour = [
     image: import.meta.env.BASE_URL + "media/parallel-preview.webp",
   },
   {
+    id: "verse",
+    title: "Сравнение стиха",
+    copy: "Выберите номер стиха, чтобы увидеть его сразу в нескольких переводах.",
+    image: import.meta.env.BASE_URL + "media/verse-preview.webp",
+  },
+  {
+    id: "classic",
+    title: "Классический вид",
+    copy: "Откройте словарь, переводы и заметки рядом с текстом главы.",
+    image: import.meta.env.BASE_URL + "media/classic-preview.webp",
+  },
+  {
+    id: "atlas",
+    title: "Исторический атлас",
+    copy: "Проследите поход Сеннахирима по карте и шкале времени.",
+    image: import.meta.env.BASE_URL + "media/atlas-preview.webp",
+  },
+  {
+    id: "diagrams",
+    title: "Схемы предложений",
+    copy: "Посмотрите, как связаны части предложения в греческом тексте и русском переводе.",
+    image: import.meta.env.BASE_URL + "media/diagrams-preview.webp",
+  },
+  {
     id: "commentary",
     title: "Толкования",
     copy: "Не поняли место? Пояснение откроется рядом со стихом.",
@@ -32,7 +56,7 @@ export const tour = [
   {
     id: "search",
     title: "Поиск",
-    copy: "Найдите слово или фразу по всей Библии.",
+    copy: "Ищите слово или фразу по всей Библии и листайте результаты по страницам.",
     image: import.meta.env.BASE_URL + "media/search-preview.webp",
   },
   {
@@ -79,13 +103,13 @@ export const tour = [
   },
 ];
 export const releases = "https://github.com/lucas23456/Bible-Releases/releases";
-export const version = "1.0.2";
-// GitHub Releases v1.0.2, asset sizes in bytes.
+export const version = "1.0.4";
+// GitHub Releases v1.0.4, asset sizes in bytes.
 export const downloads = [
-  ["Windows", "Установщик · EXE", `Bible-Setup-${version}.exe`, 1050142842],
-  ["macOS", "Apple Silicon · DMG", `Bible-${version}-arm64.dmg`, 993235677],
-  ["macOS", "Intel · DMG", `Bible-${version}-x64.dmg`, 1000075066],
-  ["Android", "Приложение · APK", `Bible-Android-${version}.apk`, 203201925],
+  ["Windows", "Установщик · EXE", `Bible-Setup-${version}.exe`, 1036542925],
+  ["macOS", "Apple Silicon · DMG", `Bible-${version}-arm64.dmg`, 974745712],
+  ["macOS", "Intel · DMG", `Bible-${version}-x64.dmg`, 981357828],
+  ["Android", "Приложение · APK", `Bible-Android-${version}.apk`, 216906860],
 ];
 
 export const sizeLabel = (bytes) =>

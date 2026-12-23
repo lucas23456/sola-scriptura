@@ -89,10 +89,10 @@ async function check(width, height) {
   assert.equal(await selected.innerText(), "Заметки");
   await page.keyboard.press("Home");
   const tabs = page.getByRole("tab");
-  assert.equal(await tabs.count(), 13);
+  assert.equal(await tabs.count(), 17);
   const shots = new Set();
   const captions = new Set();
-  for (let i = 0; i < 13; i++) {
+  for (let i = 0; i < 17; i++) {
     if (i) await page.keyboard.press("ArrowRight");
     const panel = page.getByRole("tabpanel");
     assert.equal(
@@ -120,8 +120,8 @@ async function check(width, height) {
       await page.evaluate(() => document.documentElement.scrollWidth === innerWidth),
     );
   }
-  assert.equal(shots.size, 13);
-  assert.equal(captions.size, 13);
+  assert.equal(shots.size, 17);
+  assert.equal(captions.size, 17);
   await page.keyboard.press("Home");
   await locate(".screen").click();
   const previewButton = locate(".image-scroll button");
